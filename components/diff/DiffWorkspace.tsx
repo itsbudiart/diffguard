@@ -69,6 +69,14 @@ export function DiffWorkspace() {
           tone: "info",
           message: `${mode.toUpperCase()} is invalid on one side. Diff is still shown as plain text.`,
         });
+      } else if (mode === "json") {
+        const formattedLeft = normalizeByMode(leftText, mode);
+        const formattedRight = normalizeByMode(rightText, mode);
+
+        setLeftText(formattedLeft);
+        setRightText(formattedRight);
+        setResult(generateTextDiff(formattedLeft, formattedRight, options));
+        return;
       }
     }
 
